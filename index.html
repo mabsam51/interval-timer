@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101722">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Circuit Timer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Circuit Timer</title>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Circuit Timer</h1>
+    <button id="theme" type="button" aria-label="Design wechseln (hell/dunkel)">☀ / ☾</button>
+  </header>
+
+  <section class="settings">
+    <label>Training (Sek.)
+      <input id="work" type="number" min="1" max="600" step="1" inputmode="numeric" value="20">
+    </label>
+    <label>Pause (Sek.)
+      <input id="rest" type="number" min="1" max="600" step="1" inputmode="numeric" value="10">
+    </label>
+  </section>
+
+  <section id="display" class="rest">
+    <div id="phase">PAUSE</div>
+    <div id="time" role="timer" aria-live="off">00:10</div>
+    <div id="status" role="status">Bereit</div>
+  </section>
+
+  <p id="audiohint" class="note alert" role="status"></p>
+
+  <button id="start" class="primary" type="button">START</button>
+  <button id="stop" type="button" disabled>STOPP</button>
+  <div class="pair">
+    <button id="reset" type="button">RESET</button>
+    <button id="mute" type="button" aria-pressed="false">MUTE</button>
+  </div>
+
+  <details class="sound">
+    <summary>Ton-Einstellungen</summary>
+    <div class="sound-body">
+      <label>Signal-Lautstärke
+        <input id="volume" type="range" min="10" max="100" step="5" value="100">
+      </label>
+      <label>Modus bei Musik
+        <select id="audiomode">
+          <option value="mix">Mit Musik mischen (Musik läuft weiter)</option>
+          <option value="priority">Signal bevorzugen (Musik kann pausieren)</option>
+        </select>
+      </label>
+      <button id="test" type="button">TON TESTEN</button>
+      <p id="testmsg" class="note" role="status"></p>
+      <p class="note left">Tipp: Teste die Signale, während deine Musik läuft, und stelle die Musik-Lautstärke
+        in Apple Music etwas niedriger als die Signale. Die Musik selbst kann eine Web-App nicht absenken.</p>
+      <p id="iostip" class="note left" hidden>iPhone: Der Stumm-Schalter (Klingeln/Lautlos) muss auf „Klingeln“ stehen,
+        sonst bleibt der Ton im Modus „Mischen“ stumm. Mit Kopfhörern kann „Laute Audiopegel reduzieren“
+        (Einstellungen → Töne &amp; Haptik / Kopfhörersicherheit) die Signale dämpfen.</p>
+    </div>
+  </details>
+
+  <p id="wake" class="note" role="status"></p>
+</main>
+<script src="timeline.js" defer></script>
+<script src="audio.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
